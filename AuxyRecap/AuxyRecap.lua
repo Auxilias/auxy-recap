@@ -782,6 +782,8 @@ local pace
 local function PaceUpdate()
     if not pace then return end
     if not db.pace or not cur or not UnitXP or not UnitXPMax then pace:Hide(); return end
+    local cap = (GetMaxPlayerLevel and GetMaxPlayerLevel()) or MAX_PLAYER_LEVEL
+    if type(cap) == "number" and type(cur.lv) == "number" and cur.lv >= cap then pace:Hide(); return end -- Höchststufe: kein Tempo mehr
     local mx = UnitXPMax("player")
     if type(mx) ~= "number" or mx <= 0 then pace:Hide(); return end
     local frac = UnitXP("player") / mx
